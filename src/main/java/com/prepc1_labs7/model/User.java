@@ -42,17 +42,14 @@ public class User implements UserDetails {
     @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
     @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$", message = "La contraseña debe tener al menos 1 letra y 1 número")
     private String password;
-
-    // ===== UserDetails methods (Spring Security) =====
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.emptyList(); // Sin roles por ahora
+        return Collections.emptyList();
     }
 
     @Override
     public String getUsername() {
-        return email; // email como username
+        return email;
     }
 
     @Override

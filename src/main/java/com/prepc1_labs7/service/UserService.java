@@ -27,22 +27,19 @@ public class UserService implements UserDetailsService {
     }
 
     public ResponseUserDTO registerUser(RequestUserDTO dto) {
-        // Validar email único
         if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El email ya está registrado");
         }
 
         User user = modelMapper.map(dto, User.class);
-        user.setPassword(passwordEncoder.encode(dto.getPassword())); // hashear con BCrypt
-
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
         User saved = userRepository.save(user);
 
-        // Nice to have: solo devolver el id
+        // profe, Nice to have: solo id
         ResponseUserDTO response = new ResponseUserDTO();
         response.setId(saved.getId());
         return response;
     }
-
     public User getUserById(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));

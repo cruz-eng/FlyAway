@@ -25,19 +25,16 @@ public class AuthService {
     }
 
     public LoginResponseDTO login(LoginRequestDTO dto) {
-        // Buscar usuario por email
         UserDetails user;
         try {
             user = userService.loadUserByUsername(dto.getEmail());}
             catch (Exception e){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado");
         }
-        // Validar contrasenha
         if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Contraseña incorrecta");
         }
-
-        // Generar token
+        // Generar el token
         String token = jwtService.generateToken(user);
 
         LoginResponseDTO response = new LoginResponseDTO();

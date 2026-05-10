@@ -18,7 +18,6 @@ public class UserController {
         this.userService = userService;
     }
 
-    // POST /users/register (sin proteccion)
     @PostMapping("/users/register")
     @PreAuthorize("permitAll()")
     public ResponseEntity<ResponseUserDTO> registerUser(@Valid @RequestBody RequestUserDTO dto) {
@@ -26,7 +25,6 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // GET /users/{id}
     @GetMapping("/users/{id}")
     @PreAuthorize("permitAll()")
     public ResponseEntity<?> getUserById(@PathVariable Long id) {

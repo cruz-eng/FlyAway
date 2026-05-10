@@ -31,15 +31,13 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Endpoints públicos (sin protección)
                         .requestMatchers("/flights/create").permitAll()
                         .requestMatchers("/users/register").permitAll()
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/cleanup").permitAll()
-                        // Endpoints GET por ID (públicos para el tester)
                         .requestMatchers(HttpMethod.GET, "/flights/{id}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/users/{id}").permitAll()
-                        // Todo lo demás requiere autenticación
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

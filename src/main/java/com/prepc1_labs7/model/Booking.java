@@ -25,10 +25,10 @@ public class Booking {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+    // auto-calculado
+    @Column(nullable = false)
+    private String customerFullName;
 
     @Column(nullable = false)
-    private String customerFullName; // auto-calculado: firstName + " " + lastName
-
-    @Column(nullable = false)
-    private LocalDateTime bookingDate; // auto-calculado: LocalDateTime.now()
+    private LocalDateTime bookingDate;// auto-calc
 }

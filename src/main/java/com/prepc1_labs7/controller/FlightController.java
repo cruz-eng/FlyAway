@@ -28,7 +28,6 @@ public class FlightController {
         this.bookingService = bookingService;
     }
 
-    // POST /flights/create (sin protección)
     @PostMapping("/flights/create")
     @PreAuthorize("permitAll()")
     public ResponseEntity<Flight> createFlight(@Valid @RequestBody RequestFlightDTO dto) {
@@ -36,14 +35,11 @@ public class FlightController {
         return ResponseEntity.status(HttpStatus.CREATED).body(flight);
     }
 
-    // GET /flights/{id} (sin proteccion)
     @GetMapping("/flights/{id}")
     @PreAuthorize("permitAll()")
     public ResponseEntity<Flight> getFlightById(@PathVariable Long id) {
         return ResponseEntity.ok(flightService.getFlightById(id));
     }
-
-    // GET /flights/search (protegido)
     @GetMapping("/flights/search")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<Flight>> searchFlights(
@@ -64,18 +60,16 @@ public class FlightController {
         return ResponseEntity.ok(List.of());
     }
 
-    // POST /flights/book (protegido)
     @PostMapping("/flights/book")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Booking> bookFlight(
             @Valid @RequestBody RequestBookingDTO dto,
-            @AuthenticationPrincipal User user // Spring Security inyecta el usuario autenticado
+            @AuthenticationPrincipal User user
     ) {
         Booking booking = bookingService.createBooking(dto.getFlightId(), user);
         return ResponseEntity.status(HttpStatus.CREATED).body(booking);
     }
 
-    // GET /flight/book/{id} (protegido) — nota: la slide dice /flight/ no /flights/
     @GetMapping("/flight/book/{id}")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Booking> getBooking(@PathVariable Long id) {
